@@ -42,7 +42,9 @@ sdist:
 	$(PYTHON) setup.py sdist
 
 edit = sed \
-        -e 's|@VERSION[@]|$(VERSION)|g'
+        -e 's|@VERSION[@]|$(VERSION)|g' \
+        -e 's|@DEBIAN_VERSION[@]|$(DEBIAN_VERSION)|g' \
+        -e 's|@DATE_RFC2822[@]|$(DATE_RFC2822)|g'
 
 setup.py:	setup.py.in
 	if test -f $@; then chmod u+w $@; fi
