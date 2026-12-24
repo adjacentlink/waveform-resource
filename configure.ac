@@ -1,5 +1,5 @@
 %AC_COPYRIGHT([
- Copyright (c) 2018-2020,2022-2024 - Adjacent Link LLC, Bridgewater,
+ Copyright (c) 2018-2020,2022-2026 - Adjacent Link LLC, Bridgewater,
   New Jersey
  All rights reserved.
 
@@ -33,7 +33,7 @@
  See toplevel COPYING for more information.
 ])
 
-AC_INIT([waveform-resource],[0.2.7],[labs at adjacentlink dot com])
+AC_INIT([waveform-resource],[0.2.8],[labs at adjacentlink dot com])
 
 AC_CONFIG_SRCDIR([waveform_resource])
 
@@ -55,6 +55,11 @@ AM_CONDITIONAL(HAVE_RPMBUILD,$HAVE_RPMBUILD)
 # check for dh_clean
 AC_CHECK_PROG(HAVE_DEB, dh_clean, true, false)
 AM_CONDITIONAL(HAVE_DEB,$HAVE_DEB)
+
+AC_CHECK_FILE(/etc/debian_version,[DEBIAN_VERSION=`cat /etc/debian_version | awk -F/ '{print $1}'`],)
+AC_SUBST(DEBIAN_VERSION)
+
+AC_SUBST(DATE_RFC2822,`date -R`)
 
 AC_CONFIG_FILES([Makefile
 ])
